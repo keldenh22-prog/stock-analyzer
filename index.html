@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- HEADER / SEARCH -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">&#9650;</span>
+        <span class="logo-text">StockAnalyzer</span>
+      </div>
+      <div class="search-bar">
+        <input
+          type="text"
+          id="ticker-input"
+          placeholder="Enter ticker symbol (e.g. AAPL)"
+          maxlength="10"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="analyze-btn">Analyze</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- API KEY BANNER -->
+  <div id="api-banner" class="api-banner hidden">
+    <div class="banner-content">
+      <span>&#128273; Enter your free <a href="https://www.alphavantage.co/support/#api-key" target="_blank">Alpha Vantage API key</a> for live data — or try <strong>AAPL</strong>, <strong>MSFT</strong>, or <strong>GOOGL</strong> in demo mode.</span>
+      <div class="banner-key-row">
+        <input type="password" id="api-key-input" placeholder="Paste API key here" />
+        <button id="save-key-btn">Save Key</button>
+        <button id="dismiss-banner-btn" class="btn-ghost">Use Demo Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+
+    <!-- EMPTY STATE -->
+    <div id="empty-state" class="empty-state">
+      <div class="empty-icon">&#128200;</div>
+      <h2>Search for a stock to begin</h2>
+      <p>Enter a ticker symbol above to see quarterly financials, earnings data, and key statistics.</p>
+      <div class="demo-chips">
+        <span class="chip" data-ticker="AAPL">AAPL</span>
+        <span class="chip" data-ticker="MSFT">MSFT</span>
+        <span class="chip" data-ticker="GOOGL">GOOGL</span>
+      </div>
+    </div>
+
+    <!-- ERROR STATE -->
+    <div id="error-state" class="error-state hidden">
+      <div class="error-icon">&#9888;</div>
+      <h2 id="error-title">Something went wrong</h2>
+      <p id="error-message"></p>
+    </div>
+
+    <!-- RESULTS (hidden until data loads) -->
+    <div id="results" class="hidden">
+
+      <!-- STOCK HEADER -->
+      <section class="stock-header">
+        <div class="stock-identity">
+          <div class="skeleton-wrap">
+            <h1 id="company-name" class="skeleton-text">Loading...</h1>
+            <span id="ticker-badge" class="ticker-badge skeleton-text">----</span>
+          </div>
+          <div id="exchange-sector" class="exchange-sector skeleton-text">...</div>
+        </div>
+        <div class="stock-price-block">
+          <div id="current-price" class="current-price skeleton-text">--</div>
+          <div id="price-change" class="price-change skeleton-text">--</div>
+        </div>
+        <div id="cache-badge" class="cache-badge hidden"></div>
+      </section>
+
+      <!-- STATS GRID -->
+      <section class="section">
+        <h2 class="section-title">Key Statistics</h2>
+        <div id="stats-grid" class="stats-grid"></div>
+      </section>
+
+      <!-- CHARTS ROW 1 -->
+      <section class="section">
+        <div class="charts-row">
+          <div class="chart-card">
+            <h3 class="chart-title">Revenue &amp; Net Income <span class="chart-subtitle">Last 4 Quarters</span></h3>
+            <div class="chart-container">
+              <canvas id="revenue-chart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-title">EPS: Reported vs. Estimated <span class="chart-subtitle">Last 4 Quarters</span></h3>
+            <div class="chart-container">
+              <canvas id="eps-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHARTS ROW 2 -->
+      <section class="section">
+        <div class="charts-row">
+          <div class="chart-card">
+            <h3 class="chart-title">Profit Trends <span class="chart-subtitle">Last 4 Quarters</span></h3>
+            <div class="chart-container">
+              <canvas id="margin-chart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-title">Earnings Surprises <span class="chart-subtitle">Last 4 Quarters</span></h3>
+            <div id="surprise-summary" class="surprise-summary"></div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /results -->
+
+  </main>
+
+  <!-- SETTINGS BAR (bottom) -->
+  <footer class="footer">
+    <span id="key-status" class="key-status"></span>
+    <button id="clear-key-btn" class="btn-ghost small hidden">&#128273; Clear API Key</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
